@@ -1,0 +1,25 @@
+Checks: >
+  -*,
+  bugprone-*,
+  -bugprone-easily-swappable-parameters,
+  cppcoreguidelines-no-malloc,
+  cppcoreguidelines-owning-memory,
+  hicpp-no-malloc,
+  misc-*,
+  -misc-non-private-member-variables-in-classes,
+  -misc-include-cleaner,
+  modernize-*,
+  -modernize-use-trailing-return-type,
+  -modernize-avoid-c-arrays,
+  performance-*,
+  readability-*,
+  -readability-magic-numbers,
+  -readability-identifier-length,
+  -readability-uppercase-literal-suffix,
+  -readability-braces-around-statements,
+  -readability-math-missing-parentheses,
+  -readability-trailing-comma
+WarningsAsErrors: ''
+HeaderFilterRegex: '(core|hal|drivers|platform|config|sim)/'
+CheckOptions:
+  readability-function-cognitive-complexity.IgnoreMacros: true
