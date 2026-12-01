@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  host:
+    name: Host tests + sim (sanitizers)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -B build-host -DTARGET=host -DCMAKE_BUILD_TYPE=Debug
+      - name: Build
+        run: cmake --build build-host -j
+      - name: Test
+        run: ctest --test-dir build-host --output-on-failure
+      - name: Sim scenarios
+        run: ./build-host/sim/sim_main --all
+
+  firmware:
+    name: STM32F411 firmware
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: carlosperate/arm-none-eabi-gcc-action@v1
+        with:
+          release: '14.2.Rel1'
+      - name: Configure
+        run: cmake -B build-arm -DTARGET=stm32f411 -DCMAKE_TOOLCHAIN_FILE=cmake/arm-none-eabi.cmake -DCMAKE_BUILD_TYPE=Release
+      - name: Build
+        run: cmake --build build-arm -j
+      - name: Size
+        run: arm-none-eabi-size build-arm/firmware*.elf
+      - uses: actions/upload-artifact@v4
+        with:
+          name: firmware
+          path: |
+            build-arm/firmware*.bin
+            build-arm/firmware*.elf

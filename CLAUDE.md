@@ -58,6 +58,9 @@ The firmware is safety-relevant: a bug makes a motorized robot fall over or run 
 ```
 .
 ├── CLAUDE.md
+├── README.md                   # public landing page: results table + plots (docs/img/)
+├── LICENSE                     # MIT (third_party/ keeps its own licences)
+├── .github/workflows/ci.yml    # CI: host build + ctest + sim --all; ARM build, images as artifacts
 ├── CMakeLists.txt              # top level: selects host or target build
 ├── cmake/
 │   ├── arm-none-eabi.cmake     # cross toolchain file
@@ -104,7 +107,8 @@ The firmware is safety-relevant: a bug makes a motorized robot fall over or run 
 │   ├── sim_main.cpp            # closed-loop sim runner, CSV output
 │   └── plot.py                 # plots sim CSV (matplotlib)
 ├── docs/
-│   └── BRINGUP.md              # staged first-power-on checklist (step 10)
+│   ├── BRINGUP.md              # staged first-power-on checklist (step 10)
+│   └── img/                    # README plots: sim_main --scenario X --out X.csv; plot.py X.csv --save docs/img/X.png
 ├── third_party/                # pinned ST/ARM vendor files (tools/fetch_third_party.sh)
 ├── tests/
 │   ├── test_pid.cpp
@@ -417,6 +421,7 @@ arm-none-eabi-size build-arm/firmware.elf
 st-flash write build-arm/firmware.bin 0x08000000     # or: openocd -f interface/stlink.cfg -f target/stm32f4x.cfg -c "program build-arm/firmware.elf verify reset exit"
 ```
 
+- **CI** (GitHub Actions, `.github/workflows/ci.yml`) runs on every push: Ubuntu host build + `ctest` + `sim_main --all`, and the ARM build (Arm GNU 14.2.Rel1) uploading the three images. If the gains or sim numbers change, regenerate `docs/img/*.png` and update the README results table.
 - Testing framework: **GoogleTest**, fetched with CMake `FetchContent` (host only).
 - Host builds also enable `-fsanitize=address,undefined`.
 - Add `-G Ninja` to the configure line for faster builds (optional).

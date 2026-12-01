@@ -1,6 +1,7 @@
 build*/
 *.csv
 *.png
+!docs/img/*.png
 __pycache__/
 .DS_Store
 .claude/

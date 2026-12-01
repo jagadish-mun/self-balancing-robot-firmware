@@ -2,6 +2,7 @@
 """Plot a sim_main CSV.  Usage: python3 sim/plot.py sim.csv [--save out.png]"""
 import argparse
 import csv
+import os
 
 import matplotlib
 
@@ -40,7 +41,7 @@ def main():
     for a in ax:
         a.grid(True, alpha=0.3)
         a.legend(loc="upper right", fontsize=8)
-    fig.suptitle(args.csv)
+    fig.suptitle(os.path.splitext(os.path.basename(args.csv))[0])
     fig.tight_layout()
     if args.save:
         fig.savefig(args.save, dpi=110)
