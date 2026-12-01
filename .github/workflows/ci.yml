@@ -13,7 +13,7 @@ jobs:
       - name: Configure
         run: cmake -B build-host -DTARGET=host -DCMAKE_BUILD_TYPE=Debug
       - name: Build
-        run: cmake --build build-host -j
+        run: cmake --build build-host -j -- -k
       - name: Test
         run: ctest --test-dir build-host --output-on-failure
       - name: Sim scenarios

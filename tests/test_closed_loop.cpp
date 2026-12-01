@@ -238,9 +238,12 @@ TEST(ControlLoop, CommsTimeoutDeceleratesToZeroWithoutFault) {
     hal.advance(config::kControlDt_s);
     core::control::LoopStatus st{};
     loop.status(st);
-    if (k == 1499) EXPECT_GT(st.velocity_mps, 0.2f);  // it really was driving
-    if (k >= 1500)
+    if (k == 1499) {
+      EXPECT_GT(st.velocity_mps, 0.2f);  // it really was driving
+    }
+    if (k >= 1500) {
       min_vel_after_stop = std::min(min_vel_after_stop, hal.model().state().wheel_vel_mps);
+    }
   }
   std::printf("[ comms    ] min velocity after link loss = %.3f m/s\n",
               static_cast<double>(min_vel_after_stop));
